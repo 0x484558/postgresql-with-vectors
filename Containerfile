@@ -14,7 +14,7 @@ ADD --checksum=sha256:f1238bee0c445dac991778b29dd4f8afde22783b049eac3dff285acc8d
 
 FROM extensions-${TARGETARCH} AS extensions
 
-FROM docker.io/library/postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+FROM docker.io/library/postgres:19.0-trixie@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
 RUN --mount=type=bind,from=extensions,target=/mnt/extensions \
     dpkg -i /mnt/extensions/*.deb
 
